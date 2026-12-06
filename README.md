@@ -85,6 +85,8 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 
 For another comprehensive and up-to-date listing of Arazzo tooling, visit [openapi.tools](https://openapi.tools/?arazzo=true) and filter by Arazzo support.
 
+Visit the [Arazzo Ecosystem](https://usearazzo.com/ecosystem/) for Arazzo resources from across the community, in one place: the specification, tools, articles, videos, and examples in the wild.
+
 ## See Arazzo in Action
 
 If you just want to see it work, check out the [list of current examples](./examples/1.0.0/).
