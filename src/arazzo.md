@@ -297,7 +297,7 @@ workflows:
     timeout: 6000
     action: receive
     outputs:
-      orderId: $message.payload.orderId
+      orderId: $message.payload#/orderId
   outputs:
       orderId: $steps.confirmPetPurchaseStep.outputs.orderId
 ```
@@ -367,7 +367,7 @@ Describes the steps to be taken across one or more APIs to achieve an objective.
 | <a name="workflowDescription"></a>description       |                                         `string`                                         | A description of the workflow. [CommonMark syntax](https://spec.commonmark.org/) MAY be used for rich text representation.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | <a name="workflowInputs"></a>inputs                 |                                      `JSON Schema`                                       | A JSON Schema 2020-12 object representing the input parameters used by this workflow.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | <a name="dependsOn"></a>dependsOn                   |                                        [`string`]                                        | A list of workflows that MUST be completed before this workflow can be processed. Each value provided MUST be a `workflowId`. If the workflow depended on is defined within the current Workflow Document, then specify the `workflowId` of the relevant local workflow. If the workflow is defined in a separate Arazzo Document then the workflow MUST be defined in the `sourceDescriptions` and the `workflowId` MUST be specified using a [Runtime Expression](#runtime-expressions) (e.g., `$sourceDescriptions.<name>.<workflowId>`) to avoid ambiguity or potential clashes. |
-| <a name="workflowSteps"></a>steps                   |                              [[Step Object](#step-object)]                               | **REQUIRED**. An ordered list of steps where each step represents a call to an API operation or to another workflow.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| <a name="workflowSteps"></a>steps                   |                              [[Step Object](#step-object)]                               | **REQUIRED**. An ordered list of steps where each step represents a call to an API operation or to another workflow. The list MUST contain at least one step.                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | <a name="workflowSuccessActions"></a>successActions | [[Success Action Object](#success-action-object) \| [Reusable Object](#reusable-object)] | A list of success actions that are applicable for all steps described under this workflow. These success actions can be overridden at the step level but cannot be removed there. If a Reusable Object is provided, it MUST link to success actions defined in the [components/successActions](#components-object) of the current Arazzo document. The list MUST NOT include duplicate success actions.                                                                                                                                                                              |
 | <a name="workflowFailureActions"></a>failureActions | [[Failure Action Object](#failure-action-object) \| [Reusable Object](#reusable-object)] | A list of failure actions that are applicable for all steps described under this workflow. These failure actions can be overridden at the step level but cannot be removed there. If a Reusable Object is provided, it MUST link to failure actions defined in the [components/failureActions](#components-object) of the current Arazzo document. The list MUST NOT include duplicate failure actions.                                                                                                                                                                              |
 | <a name="workflowOutputs"></a>outputs               |           Map[`string`, {expression} \| [Selector Object](#selector-object) ]            | A map between a friendly name and a dynamic output value defined using a [Runtime Expression](#runtime-expressions) or [Selector Object](#selector-object). The name MUST use keys that match the regular expression: `^[a-zA-Z0-9\.\-_]+$`.                                                                                                                                                                                                                                                                                                                                         |
@@ -571,7 +571,10 @@ An async step example:
     - placeOrder
   timeout: 6000
   outputs:
-      orderId: $message.payload.orderId
+      orderId:
+          context: $message.payload
+          selector: $.orderId
+          type: jsonpath
 ```
 
 #### Parameter Object
@@ -583,13 +586,14 @@ Describes a single step parameter. A unique parameter is defined by the combinat
 - querystring - A parameter that treats the entire URL query string as a single value. This parameter location was introduced in [OpenAPI 3.2.0](https://spec.openapis.org/oas/v3.2.0.html) to support scenarios where the complete query string must be passed as a pre-formatted string rather than individual parameters. When a step references an operation that defines a querystring parameter, the value MUST match the media type format as expressed by the parameter's `content` field (e.g., `application/x-www-form-urlencoded`). The `querystring` location cannot coexist with `query` parameters in the same operation per OpenAPI constraints.
 - header - Custom headers that are expected as part of the request. Note that [RFC9110](https://tools.ietf.org/html/rfc9110#name-field-names) states field names (which includes header) are case-insensitive.
 - cookie - Used to pass a specific cookie value to the source API.
+- channel - Used only for steps that reference AsyncAPI operations, to supply a parameter value for the channel address when sending or receiving messages. The parameter's `name` MUST match a parameter defined in the referenced channel's `parameters` map, and its `value` is substituted for the corresponding `{name}` placeholder in the channel address. For example, in `orders/{orderId}`, the channel parameter is `orderId`.
 
 ##### Fixed Fields
 
 | Field Name                          |                            Type                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |-------------------------------------|:----------------------------------------------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | <a name="parameterName"></a> name   |                          `string`                          | **REQUIRED**. The name of the parameter. Parameter names are _case sensitive_.                                                                                                                                                                                                                                                                                                                                                                                          |
-| <a name="parameterIn"></a> in       |                          `string`                          | The location of the parameter. Possible values are `"path"`, `"query"`, `"querystring"`, `"header"`, or `"cookie"`. When the step, success action, or failure action in context specifies a `workflowId`, then all parameters map to workflow inputs. In all other scenarios (e.g., a step specifies an `operationId`), the `in` field MUST be specified.                                                                                                               |
+| <a name="parameterIn"></a> in       |                          `string`                          | The location of the parameter. Possible values are `"path"`, `"query"`, `"querystring"`, `"header"`, `"cookie"`, or `"channel"`. The `"channel"` location applies only to AsyncAPI channel parameters. When the step, success action, or failure action in context specifies a `workflowId`, then all parameters map to workflow inputs. In all other scenarios (e.g., a step specifies an `operationId`), the `in` field MUST be specified.                            |
 | <a name="parameterValue"></a> value | Any \| {expression} \| [Selector Object](#selector-object) | **REQUIRED**. The value to pass in the parameter. The value can be a constant, a [Runtime Expression](#runtime-expressions), or a [Selector Object](#selector-object) to be evaluated and passed to the referenced operation or workflow. For `querystring` parameters, the value MUST resolve to a string representing the complete query string (e.g., `"key1=value1&key2=value2"`). Runtime expressions can be embedded within the string value using `{}` notation. |
 
 This object MAY be extended with [Specification Extensions](#specification-extensions).
@@ -621,11 +625,16 @@ This object MAY be extended with [Specification Extensions](#specification-exten
 - name: X-Api-Key
   in: header
   value: $inputs.x-api-key
+
+# Channel Example (AsyncAPI channel address: orders/{orderId})
+- name: orderId
+  in: channel
+  value: $inputs.orderId
 ```
 
 #### Success Action Object
 
-A single success action which describes an action to take upon success of a workflow step. There are two possible values for the `type` field:
+A single success action which describes an action to take upon success of a workflow step. A unique success action is defined by its `name`. There are two possible values for the `type` field:
 
 - end - The workflow ends, and context returns to the caller with applicable outputs
 - goto - A one-way transfer of workflow control to the specified label (either a `workflowId` or `stepId`)
@@ -658,7 +667,7 @@ criteria:
 
 #### Failure Action Object
 
-A single failure action which describes an action to take upon failure of a workflow step. There are three possible values for the `type` field:
+A single failure action which describes an action to take upon failure of a workflow step. A unique failure action is defined by its `name`. There are three possible values for the `type` field:
 
 - end - The workflow ends, and context returns to the caller with applicable outputs
 - retry - The current step will be retried. The retry will be constrained by the `retryAfter` and `retryLimit` fields. If a `stepId` or `workflowId` are specified, then the reference is executed and the context is returned, after which the current step is retried.
@@ -803,7 +812,7 @@ A simple object to allow referencing of objects contained within the [Components
 | Field Name                                      |      Type      | Description                                                                                        |
 |-------------------------------------------------|:--------------:|----------------------------------------------------------------------------------------------------|
 | <a name="reusableObjectReference"></a>reference | `{expression}` | **REQUIRED**. A [Runtime Expression](#runtime-expressions) used to reference the desired object.   |
-| <a name="reusableObjectValue"></a>value         |    `string`    | Sets a value of the referenced parameter. This is only applicable for parameter object references. |
+| <a name="reusableObjectValue"></a>value         |      Any       | Sets a value of the referenced parameter. This is only applicable for parameter object references. |
 
 This object cannot be extended with additional properties and any properties added MUST be ignored.
 
@@ -1100,10 +1109,10 @@ Defining this object gives the ability to utilize tooling compatible with older 
 
 ##### Fixed Fields
 
-| Field Name                              |   Type   | Description                                                                                                                                                                                                                                                                                                    |
-|-----------------------------------------|:--------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <a name="expressionType"></a>type       | `string` | **REQUIRED**. The selector type. The options allowed are `jsonpath`, `xpath`, or `jsonpointer`.                                                                                                                                                                                                                |
-| <a name="expressionVersion"></a>version | `string` | **REQUIRED**. A short hand string representing the version of the expression type being used. The allowed values for JSONPath are `rfc9535` or `draft-goessner-dispatch-jsonpath-00`. The allowed values for XPath are `xpath-30`, `xpath-20`, or `xpath-10`. The allowed value for JSON Pointer is `rfc6901`. |
+| Field Name                              |   Type   | Description                                                                                                                                                                                                                                                                                                                |
+|-----------------------------------------|:--------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a name="expressionType"></a>type       | `string` | **REQUIRED**. The selector type. The options allowed are `jsonpath`, `xpath`, or `jsonpointer`.                                                                                                                                                                                                                            |
+| <a name="expressionVersion"></a>version | `string` | **REQUIRED**. A short hand string representing the version of the expression type being used. The allowed values for JSONPath are `rfc9535` or `draft-goessner-dispatch-jsonpath-00`. The allowed values for XPath are `xpath-31`, `xpath-30`, `xpath-20`, or `xpath-10`. The allowed value for JSON Pointer is `rfc6901`. |
 
 The supported expression selector types and versions are as follows:
 
