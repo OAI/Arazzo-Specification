@@ -53,7 +53,8 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[Redocly CLI](https://github.com/Redocly/redocly-cli)** - An all-in-one API documentation utility for working with OpenAPI, AsyncAPI, and Arazzo.
 - **[Spectral](https://stoplight.io/spectral)** - Flexible OpenAPI/AsyncAPI/Arazzo linter for API governance and style guides.
 - **[Speakeasy OpenAPI](https://github.com/speakeasy-api/openapi)** - OSS Go packages and CLI for validating, linting, upgrading, and graphing Arazzo 1.0 and 1.1 documents, including checking steps against their OpenAPI and AsyncAPI sources, and bootstrapping workflows from OpenAPI.
-- **[@usearazzo/validator](https://usearazzo.com/docs/validator/)** - Validator and linter for Arazzo 1.0.0, 1.0.1, and 1.1.0 documents. Semantic validation, semantic linting, and opt-in JSON Schema validation, reported as LSP diagnostics.
+- **[@usearazzo/validator](https://usearazzo.com/docs/validator/)** - TypeScript/JavaScript validator and linter for Arazzo 1.0.0, 1.0.1, and 1.1.0 documents. Semantic validation, semantic linting, and opt-in JSON Schema validation, reported as LSP diagnostics.
+- **[@usearazzo/cli](https://usearazzo.com/docs/cli/)** - Command-line interface to `@usearazzo/validator`: `validate` checks Arazzo documents from the terminal or CI, with JSON output and exit codes.
 - **[dotnet-arazzo](https://apidescriptions.bielu.pl/articles/arazzo/cli.html)** - .NET CLI tool for validating, linting, and diffing Arazzo 1.0 and 1.1 documents.
 
 ### Parsers and Resolvers
@@ -73,6 +74,8 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[Respect CLI](https://redocly.com/respect-cli)** - A tool to run OpenAPI Arazzo workflows, identify gaps in schemas, status codes, and content types, and evaluate success criteria—all in one simple command
 - **[Specmatic](https://specmatic.io/)** - Simplified Authoring, Generation, Mocking, and Testing of Arazzo Workflows.
 - **[ezu](https://github.com/mpenet/ezu)** - A command line for any HTTP API that publishes an OpenAPI 3 description. Ezu also can also be used to validate and run workflows defined with Arazzo.
+- **[@usearazzo/runner](https://usearazzo.com/docs/runner/)** - TypeScript/JavaScript runner for Arazzo 1.0.0, 1.0.1, and 1.1.0 workflows against OpenAPI 2.0, 3.0, and 3.1 APIs, with authentication per API and a typed event stream for tracing.
+- **[@usearazzo/cli](https://usearazzo.com/docs/cli/)** - Command-line interface to `@usearazzo/runner`: `run-workflow` runs a workflow from the terminal or CI, with inputs as JSON, a server override per API, and JSON output and exit codes.
 
 ### Converters
 
@@ -84,6 +87,8 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[Specmatic](https://specmatic.io/)** - Simplified Authoring, Generation, Mocking, and Testing of Arazzo Workflows.
 
 For another comprehensive and up-to-date listing of Arazzo tooling, visit [openapi.tools](https://openapi.tools/?arazzo=true) and filter by Arazzo support.
+
+Visit the [Arazzo Ecosystem](https://usearazzo.com/ecosystem/) for Arazzo resources from across the community, in one place: the specification, tools, articles, videos, and examples in the wild.
 
 ## See Arazzo in Action
 
