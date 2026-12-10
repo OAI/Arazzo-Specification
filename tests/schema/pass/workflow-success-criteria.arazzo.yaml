@@ -16,7 +16,7 @@ workflows:
   - workflowId: childWorkflow
     steps:
       - stepId: childStep
-        operationId: $sourceDescriptions.userAPI.listUsers
+        operationId: $sourceDescriptions.UserAPI.listUsers
         outputs:
           userId: $response.body#/id
         successCriteria:
