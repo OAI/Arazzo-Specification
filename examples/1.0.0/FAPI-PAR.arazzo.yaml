@@ -99,7 +99,7 @@ workflows:
     steps:
       - stepId: PARStep
         description: Pushed Authorization Request
-        operationId: $sourceDescriptions.auth-api.PAR
+        operationId: $sourceDescriptions.auth-api.Par
         parameters:        
           - name: client_id
             in: query
