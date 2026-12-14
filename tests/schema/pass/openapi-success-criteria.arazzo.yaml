@@ -10,6 +10,6 @@ workflows:
   - workflowId: openapiWorkflow
     steps:
       - stepId: getUsers
-        operationId: $sourceDescriptions.userAPI.listUsers
+        operationId: $sourceDescriptions.UserAPI.listUsers
         successCriteria:
           - condition: $statusCode == 200

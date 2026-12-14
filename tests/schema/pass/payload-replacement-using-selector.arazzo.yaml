@@ -9,6 +9,10 @@ sourceDescriptions:
 workflows:
   - workflowId: replaceWorkflow
     steps:
+      - stepId: previous
+        operationId: getItem
+        outputs:
+          item: $response.body
       - stepId: submitOrder
         operationId: createOrder
         requestBody:
@@ -16,7 +20,7 @@ workflows:
           replacements:
             - target: /order/items/0/id
               value:
-                context: $steps.previous.outputs
+                context: $steps.previous.outputs.item
                 selector: $.itemId
                 type:
                   type: jsonpath
