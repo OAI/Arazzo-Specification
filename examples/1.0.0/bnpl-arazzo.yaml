@@ -213,6 +213,7 @@ workflows:
           - condition: $response.body#/redirectAuthToken == null
     outputs:
       redirectAuthToken: $response.body#/redirectAuthToken
+      loanTransactionId: $response.body#/loanTransactionId
       loanTransactionResourceUrl: $response.body#/links/self
   - stepId: authenticateCustomerAndAuthorizeLoan
     description: |
@@ -228,7 +229,7 @@ workflows:
     parameters:
       - name: redirectAuthToken
         in: query
-        value: $steps.authenticateCustomerAndAuthorizeLoan.outputs.redirectAuthToken
+        value: $steps.initiateBnplTransaction.outputs.redirectAuthToken
     successCriteria:
       - condition: $statusCode == 302
     outputs:
@@ -257,4 +258,4 @@ workflows:
     successCriteria:
       - condition: $statusCode == 204
   outputs:
-    finalizedPaymentPlan: $steps.retrieveFinalizedPaymentPlan.finalizedPaymentPlan
+    finalizedPaymentPlan: $steps.retrieveFinalizedPaymentPlan.outputs.finalizedPaymentPlan
