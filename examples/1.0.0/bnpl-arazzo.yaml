@@ -258,4 +258,4 @@ workflows:
     successCriteria:
       - condition: $statusCode == 204
   outputs:
-    finalizedPaymentPlan: $steps.retrieveFinalizedPaymentPlan.finalizedPaymentPlan
+    finalizedPaymentPlan: $steps.retrieveFinalizedPaymentPlan.outputs.finalizedPaymentPlan
