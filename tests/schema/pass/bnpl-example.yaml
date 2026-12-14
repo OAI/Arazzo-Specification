@@ -223,8 +223,8 @@ workflows:
         criteria:
           - condition: $response.body#/redirectAuthToken == null
     outputs:
-      redirectAuthToken: $response.body.redirectAuthToken
-      loanTransactionResourceUrl: $response.body.links.self
+      redirectAuthToken: $response.body#/redirectAuthToken
+      loanTransactionResourceUrl: $response.body#/links/self
   - stepId: authenticateCustomerAndAuthorizeLoan
     description: |
       Authenticate the customer and seek authorization for the loan.
@@ -243,7 +243,7 @@ workflows:
     successCriteria:
       - condition: $statusCode == 302
     outputs:
-      redirectUrl: $response.headers.Location
+      redirectUrl: $response.header.Location
   - stepId: retrieveFinalizedPaymentPlan
     description: Retrieve finalized payment plan to show to customer once authorization is complete
     operationId: retrieveBnplLoanTransaction
