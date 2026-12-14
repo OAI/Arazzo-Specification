@@ -18,7 +18,7 @@ workflows:
         correlationId: id123
         timeout: 6000
         outputs:
-          userId: $message.payload.userId
+          userId: $message.payload#/userId
       - stepId: step3
         operationId: updateUser
         action: send
