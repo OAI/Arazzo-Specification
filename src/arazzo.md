@@ -1352,9 +1352,9 @@ The runtime expression is defined by the following [ABNF](https://tools.ietf.org
       "$url" /
       "$method" /
       "$statusCode" /
-      "$request." source /
-      "$response." source /
-      "$message." source / 
+      "$request." http-source /
+      "$response." http-source /
+      "$message." message-source /
       "$inputs." inputs-reference /
       "$outputs." outputs-reference /
       "$steps." steps-reference /
@@ -1364,8 +1364,13 @@ The runtime expression is defined by the following [ABNF](https://tools.ietf.org
       "$self"
   )
 
-  ; Request/Response sources
-  source = ( header-reference / query-reference / path-reference / body-reference / payload-reference )
+  ; HTTP request/response sources
+  http-source = ( header-reference / query-reference / path-reference / body-reference )
+
+  ; Message sources (AsyncAPI)
+  message-source = ( header-reference / payload-reference )
+
+  ; Source references
   header-reference = "header." token
   query-reference = "query." name
   path-reference = "path." name
