@@ -1383,7 +1383,10 @@ The runtime expression is defined by the following [ABNF](https://tools.ietf.org
   step-id = identifier-strict
 
   ; Workflows expressions
-  workflows-reference = workflow-id "." workflow-field "." workflow-field-name [ "#" json-pointer ]
+  workflows-reference = workflow-id "." ( workflows-value-reference / workflows-steps-reference )
+  workflows-value-reference = workflow-field "." workflow-field-name [ "#" json-pointer ]
+  workflows-steps-reference = "steps" "." step-id
+      ; References a step in another workflow; used by the Step Object's dependsOn field
   workflow-id = identifier-strict
   workflow-field = "inputs" / "outputs"
   workflow-field-name = identifier
@@ -1474,6 +1477,7 @@ The `name` identifier is case-sensitive, whereas `token` is not.
 | Workflow input               | `$inputs.username` or `$workflows.foo.inputs.username`               | Single input values only are available.                                                                                                                                                          |
 | Step output value            | `$steps.someStepId.outputs.pets`                                     | In situations where the output named property return payloads, references may be made to portions of the response body (e.g., `$steps.someStepId.outputs.pets#/0/id`) or the entire body.        |
 | Workflow output value        | `$outputs.bar` or `$workflows.foo.outputs.bar`                       | In situations where the output named property return payloads, references may be made to portions of the response body (e.g., `$workflows.foo.outputs.mappedResponse#/name`) or the entire body. |
+| Step in another workflow     | `$workflows.foo.steps.bar`                                           | References the step `bar` of the workflow `foo` in the current Arazzo Document. Used by the `dependsOn` field of the [Step Object](#step-object).                                                |
 | Embedded expressions         | `https://{$inputs.host}/api/{$steps.create.outputs.id}/status`       | Multiple runtime expressions can be embedded within a single string value by wrapping each in curly braces.                                                                                      |
 | Source description reference | `$sourceDescriptions.petstore.getPetById`                            | References an operationId or workflowId from the named source description. Resolution priority: (1) operationId/workflowId, (2) field names.                                                     |
 | Source description field     | `$sourceDescriptions.petstore.url`                                   | References a field from the Source Description Object. Resolved when no matching operationId/workflowId is found.                                                                                |
