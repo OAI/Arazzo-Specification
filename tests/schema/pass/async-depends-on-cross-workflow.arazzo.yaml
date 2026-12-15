@@ -8,6 +8,8 @@ sourceDescriptions:
     type: asyncapi
 workflows:
   - workflowId: producerWorkflow
+    outputs:
+      userId: $steps.waitForEvent.outputs.userId
     steps:
       - stepId: produceEvent
         operationId: createUser
@@ -29,4 +31,4 @@ workflows:
         parameters:
           - name: userId
             in: header
-            value: $workflows.producerWorkflow.steps.waitForEvent.outputs.userId
+            value: $workflows.producerWorkflow.outputs.userId
