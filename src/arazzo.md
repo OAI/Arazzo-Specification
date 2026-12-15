@@ -472,8 +472,8 @@ When no `dependsOn` is used in a workflow (sequential execution model), implemen
 When `successCriteria` is omitted, the success of a step is determined by what the step references:
 
 - For steps that reference OpenAPI operations (via `operationId` or `operationPath`), receiving any HTTP response is considered a successful step completion, regardless of its status code. Authors SHOULD define `successCriteria` (for example, `$statusCode == 200`) when the status code or the response content determines whether the step succeeded.
-- For steps that reference a workflow (via `workflowId`), the step is successful when the referenced workflow completes successfully.
 - For steps that reference AsyncAPI operations, see [Defining Success for Asynchronous Steps](#defining-success-for-asynchronous-steps).
+- For steps that reference a workflow (via `workflowId`), the step is successful when the referenced workflow completes successfully. A workflow is deemed successful when it reaches a terminal state with no unhandled step failures.
 
 ##### Defining Success for Asynchronous Steps
 
