@@ -280,7 +280,7 @@ workflows:
       petId: $response.body#/0/id
   - stepId: purchasePetStep
     description: purchase a pet by posting an message on place-order channel
-    operationPath: $sourceDescriptions.asyncOrderApiDescription.placeOrder
+    operationId: $sourceDescriptions.asyncOrderApiDescription.placeOrder
     action: send
     parameters:
     - name: orderCorrelationId
@@ -292,7 +292,7 @@ workflows:
         petId: $steps.getPetStep.outputs.petId
   - stepId: confirmPetPurchaseStep
     description: confirm the purchase of a pet
-    operationPath: $sourceDescriptions.asyncOrderApiDescription.confirmOrder
+    channelPath: '{$sourceDescriptions.asyncOrderApiDescription.url}#/channels/confirm-order'
     correlationId: $inputs.orderCorrelationId
     timeout: 6000
     action: receive
