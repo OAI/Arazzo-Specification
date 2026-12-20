@@ -10,4 +10,4 @@ workflows:
   - workflowId: openapiWorkflow
     steps:
       - stepId: getUsers
-        operationPath: $sourceDescriptions.userAPI#/paths/~1users/get
+        operationPath: '{$sourceDescriptions.userAPI.url}#/paths/~1users/get'
