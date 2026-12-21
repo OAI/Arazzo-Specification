@@ -59,7 +59,9 @@ workflows:
             refresh_token: $steps.do-the-auth-flow.outputs.my_refresh_token
         successCriteria:
           - condition: $statusCode == 200
-          - condition: $response.body#/access_token != null
+          - context: $response.body
+            condition: $.access_token
+            type: jsonpath
         outputs:
           access_token: $response.body#/access_token
           refresh_token: $response.body#/refresh_token
@@ -97,7 +99,9 @@ workflows:
             grant_type: client_credentials
         successCriteria:
           - condition: $statusCode == 200
-          - condition: $response.body#/access_token != null
+          - context: $response.body
+            condition: $.access_token
+            type: jsonpath
         outputs:  
           access_token: $response.body#/access_token
 
@@ -145,7 +149,9 @@ workflows:
           value: '12345'
         successCriteria:
           - condition: $statusCode == 200
-          - condition: $response.body#/access_token != null
+          - context: $response.body
+            condition: $.access_token
+            type: jsonpath
         outputs:  
           code: $response.body#/code  # Not really, this is a query parameter
       
@@ -163,7 +169,9 @@ workflows:
             client_secret: $inputs.client_secret
         successCriteria:
           - condition: $statusCode == 200
-          - condition: $response.body#/access_token != null
+          - context: $response.body
+            condition: $.access_token
+            type: jsonpath
         outputs:  
           access_token: $response.body#/access_token
           refresh_token: $response.body#/refresh_token
