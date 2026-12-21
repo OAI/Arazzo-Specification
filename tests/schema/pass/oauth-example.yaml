@@ -60,7 +60,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - context: $response.body
-            condition: $.access_token != null
+            condition: $.access_token
             type: jsonpath
         outputs:
           access_token: $response.body#/access_token
@@ -100,7 +100,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - context: $response.body
-            condition: $.access_token != null
+            condition: $.access_token
             type: jsonpath
         outputs:  
           access_token: $response.body#/access_token
@@ -150,7 +150,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - context: $response.body
-            condition: $.access_token != null
+            condition: $.access_token
             type: jsonpath
         outputs:  
           code: $response.body#/code  # Not really, this is a query parameter
@@ -170,7 +170,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - context: $response.body
-            condition: $.access_token != null
+            condition: $.access_token
             type: jsonpath
         outputs:  
           access_token: $response.body#/access_token

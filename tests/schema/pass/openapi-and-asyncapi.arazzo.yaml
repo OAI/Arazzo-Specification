@@ -89,7 +89,7 @@ workflows:
     correlationId: $steps.createOrderSend.outputs.requestId
     timeout: 6000
     outputs:
-      orderId: $message.payload.orderId
+      orderId: $message.payload#/orderId
   - stepId: reserveInventory
     operationId: $sourceDescriptions.WarehouseApi.reserveInventory
     dependsOn:
