@@ -39,6 +39,7 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[API Flows Studio](https://github.com/API-Flows/api-flows-studio)** - A web application that loads and displays an Arazzo Workflow Document.
 - **[ApiTapVia](https://github.com/lornajane/apitapviz)** - Simple visualisation of OpenAPI Arazzo files as Markdown or mermaidjs.
 - **[Bielu.AspNetCore.Arazzo.Scalar](https://apidescriptions.bielu.pl/articles/arazzo/scalar.html)** - Renders Arazzo 1.0 and 1.1 workflows in the Scalar API Reference (ASP.NET Core package or the `@bielu/scalar-arazzo` npm plugin), resolving each step against the OpenAPI and AsyncAPI documents loaded next to it.
+- **[arazzo-maestro](https://arazzo-maestro.dev/)** - Single Go binary that renders each Arazzo workflow as a standalone HTML page, a Mermaid flowchart or agent-facing Markdown.
 
 ### Generators
 
@@ -56,6 +57,7 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[@usearazzo/validator](https://usearazzo.com/docs/validator/)** - TypeScript/JavaScript validator and linter for Arazzo 1.0.0, 1.0.1, and 1.1.0 documents. Semantic validation, semantic linting, and opt-in JSON Schema validation, reported as LSP diagnostics.
 - **[@usearazzo/cli](https://usearazzo.com/docs/cli/)** - Command-line interface to `@usearazzo/validator`: `validate` checks Arazzo documents from the terminal or CI, with JSON output and exit codes.
 - **[dotnet-arazzo](https://apidescriptions.bielu.pl/articles/arazzo/cli.html)** - .NET CLI tool for validating, linting, and diffing Arazzo 1.0 and 1.1 documents.
+- **[arazzo-maestro](https://arazzo-maestro.dev/)** - Lints Arazzo 1.0 and 1.1 documents: official JSON Schema, semantic rules, and cross-file checks against the referenced OpenAPI documents and local AsyncAPI 3.x documents.
 
 ### Parsers and Resolvers
 
@@ -76,6 +78,7 @@ The Arazzo ecosystem is growing with various tools to help you work with Arazzo 
 - **[ezu](https://github.com/mpenet/ezu)** - A command line for any HTTP API that publishes an OpenAPI 3 description. Ezu also can also be used to validate and run workflows defined with Arazzo.
 - **[@usearazzo/runner](https://usearazzo.com/docs/runner/)** - TypeScript/JavaScript runner for Arazzo 1.0.0, 1.0.1, and 1.1.0 workflows against OpenAPI 2.0, 3.0, and 3.1 APIs, with authentication per API and a typed event stream for tracing.
 - **[@usearazzo/cli](https://usearazzo.com/docs/cli/)** - Command-line interface to `@usearazzo/runner`: `run-workflow` runs a workflow from the terminal or CI, with inputs as JSON, a server override per API, and JSON output and exit codes.
+- **[arazzo-maestro](https://arazzo-maestro.dev/)** - Generates Hurl end-to-end tests and k6 load tests from Arazzo workflows, resolving each step against its OpenAPI source; runs the Hurl tests with an HTML report.
 
 ### Converters
 
